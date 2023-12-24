@@ -8,14 +8,14 @@ public class Slime extends Opponent{
 
     public  void special(Human HumanBeingAttacked){
         if(HumanBeingAttacked.isGuard()){
-            HumanBeingAttacked.setPoint(HumanBeingAttacked.getPoint()-getAttack()*0.25);
+            HumanBeingAttacked.setPoint((int)(HumanBeingAttacked.getPoint()-getAttack()*0.25));
             double pointBeforeAddition = getPoint() + getAttack()*0.25;
             if (pointBeforeAddition>MAXPOINTSFOROPPONENTS){
                 setPoint(MAXPOINTSFOROPPONENTS);
 
             }
             else {
-                setPoint(pointBeforeAddition);
+                setPoint((int) pointBeforeAddition);
             }
         }
             else{
@@ -25,7 +25,7 @@ public class Slime extends Opponent{
                 setPoint(MAXPOINTSFOROPPONENTS);
             }
             else {
-                setPoint(pointBeforeAddition);
+                setPoint((int) pointBeforeAddition);
             }
         }
     }

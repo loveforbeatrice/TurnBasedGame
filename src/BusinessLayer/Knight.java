@@ -7,7 +7,7 @@ public class Knight extends Human {
 
     public void specialAction(Opponent OpponentThatHumanIsAttacking) {
         if(OpponentThatHumanIsAttacking.isGuard()){
-            OpponentThatHumanIsAttacking.setPoint(OpponentThatHumanIsAttacking.getPoint()-(3*getAttack())*0.25);
+            OpponentThatHumanIsAttacking.setPoint((int)(OpponentThatHumanIsAttacking.getPoint()-(3*getAttack())*0.25));
             getTurn().getAttackModifier().specialMemberAttack(4);
         }
         else{

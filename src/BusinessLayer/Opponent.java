@@ -1,13 +1,13 @@
 package BusinessLayer;
 import java.util.Random;
 public abstract class Opponent extends Member{
-    private double point;
-    private double attack;
-    private double speed;
+    private int point;
+    private int attack;
+    private int speed;
     private boolean guard=false;
     private Turn turn;
 
-    public final double MAXPOINTSFOROPPONENTS = 150;
+    public final int MAXPOINTSFOROPPONENTS = 150;
 
 public Opponent(Turn turn){
         point = RandomPointsAssignment();
@@ -17,18 +17,18 @@ public Opponent(Turn turn){
 
     }
     private int opponentId;
-    public double RandomPointsAssignment(){
+    public int RandomPointsAssignment(){
         Random random = new Random();
-        return random.nextInt(101) + 50;
+        return random.nextInt(50,150);
 
     };
-    public double RandomSpeedAssignment(){
+    public int RandomSpeedAssignment(){
         Random random = new Random();
         return random.nextInt(91);
     };
-    public double RandomAttackAssignment(){
+    public int RandomAttackAssignment(){
         Random random = new Random();
-        return random.nextInt(21) + 5;
+        return random.nextInt(5,25);
     }
     public void specialAttack(Human humanBeingAttack ){
         this.special(humanBeingAttack);
@@ -39,10 +39,10 @@ public Opponent(Turn turn){
 
     public void attack(Human target){
         if (target.isGuard() ){
-            target.setPoint(target.getPoint()-this.attack*0.25);
+            target.setPoint((int)(target.getPoint()-this.attack*0.25));
         }
         else{
-            target.setPoint(target.getPoint()-this.attack);
+            target.setPoint((int)(target.getPoint()-this.attack));
         }
 
     }
@@ -58,15 +58,15 @@ public Opponent(Turn turn){
         this.guard=true;
     }
 
-    public double getAttack() {
+    public int getAttack() {
         return attack;
     }
 
-    public double getPoint(){
+    public int getPoint(){
         return point;
     }
 
-    public void setPoint(double point){
+    public void setPoint(int point){
         this.point = point;
     }
 

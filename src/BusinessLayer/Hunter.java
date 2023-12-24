@@ -19,11 +19,11 @@ public class Hunter extends Human {
 
     public void specialAction(Opponent OpponentThatHumanIsAttacking) {
         if(OpponentThatHumanIsAttacking.isGuard()){
-            OpponentThatHumanIsAttacking.setPoint(OpponentThatHumanIsAttacking.getPoint()-(0.5*getAttack())*0.25);
+            OpponentThatHumanIsAttacking.setPoint((int)(OpponentThatHumanIsAttacking.getPoint()-(0.5*getAttack())*0.25));
                 getTurn().getAttackModifier().specialMemberAttack(5);
             }
             else{
-            OpponentThatHumanIsAttacking.setPoint(OpponentThatHumanIsAttacking.getPoint()-getAttack()*0.5);
+            OpponentThatHumanIsAttacking.setPoint((int)(OpponentThatHumanIsAttacking.getPoint()-getAttack()*0.5));
                 getTurn().getAttackModifier().specialMemberAttack(5);
             }
     }

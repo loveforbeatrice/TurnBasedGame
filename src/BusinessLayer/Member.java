@@ -2,9 +2,9 @@ package BusinessLayer;
 public abstract class Member{
 
 
-    public abstract double RandomPointsAssignment();
-    public abstract double RandomSpeedAssignment();
-    public abstract double RandomAttackAssignment();
+    public abstract int RandomPointsAssignment();
+    public abstract int RandomSpeedAssignment();
+    public abstract int RandomAttackAssignment();
 
 
 

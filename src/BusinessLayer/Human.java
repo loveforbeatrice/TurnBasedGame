@@ -2,11 +2,11 @@ package BusinessLayer;
 import java.util.Random;
 public abstract class Human<W extends Weapon>  extends Member implements ICharacter<W> {
     private W weapon;
-    private double point;
-    private double attack;
-    private double speed;
+    private int point;
+    private int attack;
+    private int speed;
     private String name;
-    private double stamina = 10;
+    private int stamina = 10;
     private boolean guard = false;
     private Turn turn;
 
@@ -33,29 +33,29 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
     }
 
     @Override
-    public double RandomPointsAssignment() {
+    public int RandomPointsAssignment() {
         Random random = new Random();
-        return random.nextInt(51) + 100;
+        return random.nextInt(100, 151);
     }
 
     @Override
-    public double RandomSpeedAssignment() {
+    public int RandomSpeedAssignment() {
         Random random = new Random();
-        return random.nextInt(81) + 10;
+        return random.nextInt(10,100);
     }
 
     @Override
-    public double RandomAttackAssignment() {
+    public int RandomAttackAssignment() {
         Random random = new Random();
-        return random.nextInt(21) + 20;
+        return random.nextInt(20,41);
     }
 
-    public void setPoint(double point) {
+    public void setPoint(int point) {
         this.point = point;
 
     }
 
-    public double getPoint() {
+    public int getPoint() {
         return point;
     }
 
@@ -75,10 +75,10 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
         this.guard=true;
     }
 
-    public double getStamina(){
+    public int getStamina(){
         return stamina;
     }
-    public void setStamina(double stamina){
+    public void setStamina(int stamina){
         this.stamina = stamina;
 
     }
@@ -87,7 +87,7 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
         return turn;
     }
 
-    public double getAttack() {
+    public int getAttack() {
         return attack;
     }
 

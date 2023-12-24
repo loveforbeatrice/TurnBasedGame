@@ -8,11 +8,11 @@ public class Goblin extends Opponent{
 
     public void special(Human HumanBeingAttacked) {
         if(HumanBeingAttacked.isGuard()){
-            HumanBeingAttacked.setPoint(HumanBeingAttacked.getPoint()-(0.7*getAttack())*0.25);
+            HumanBeingAttacked.setPoint((int)(HumanBeingAttacked.getPoint()-(0.7*getAttack())*0.25));
             getTurn().getAttackModifier().specialMemberAttack(3);
         }
         else{
-            HumanBeingAttacked.setPoint(HumanBeingAttacked.getPoint()-getAttack()*0.7);
+            HumanBeingAttacked.setPoint((int)(HumanBeingAttacked.getPoint()-getAttack()*0.7));
             getTurn().getAttackModifier().specialMemberAttack(3);
         }
     }

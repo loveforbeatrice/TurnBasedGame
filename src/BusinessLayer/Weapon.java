@@ -8,8 +8,8 @@ public abstract class Weapon {
         Random random = new Random();
         additionalAttack = random.nextInt(11)+10;
     }
-    public abstract double attackType1(Human attacker);
-    public abstract double attackType2(Human attacker);
+    public abstract int attackType1(Human attacker);
+    public abstract int attackType2(Human attacker);
     public int getAdditionalAttack() {
         return additionalAttack;
     }
