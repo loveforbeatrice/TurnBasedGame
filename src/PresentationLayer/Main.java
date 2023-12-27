@@ -10,8 +10,7 @@ public class Main {
         TBGame tb = new TBGame();
         ArrayList<Opponent> oplist = tb.createOpponents();
         System.out.println(oplist);
-        TBGame TBH = new TBGame();
-        ArrayList<Human> humlist = TBH.createHumans();
+        ArrayList<Human> humlist = tb.createHumans();
         System.out.println(humlist);
     }
 }

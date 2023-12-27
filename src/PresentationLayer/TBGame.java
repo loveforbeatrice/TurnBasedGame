@@ -9,8 +9,8 @@ import java.util.Random;
 public class TBGame {
     static ArrayList<Opponent> opponentList;
     //queue
+    int numberOfHumans;
 
-    private int numberOfHumans=4;
 
     public class Menu{}
 
@@ -20,7 +20,8 @@ public class TBGame {
 
     public TBGame() {
         Scanner scanner = new Scanner(System.in);
-        numberOfHumans=scanner.nextInt();
+        System.out.println("number of humans");
+        numberOfHumans= scanner.nextInt();
 
     }
 
@@ -32,7 +33,7 @@ public class TBGame {
             Random random = new Random();
             randomType = random.nextInt(1,5);
             Scanner scanner = new Scanner(System.in);
-            System.out.println("Enter name for your character "+ i+ " " );
+            System.out.println("Enter name for your character "+ (i+1)+ " " );
             charName=scanner.nextLine();
             switch(randomType){
                 case 0:
