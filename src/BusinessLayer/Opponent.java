@@ -1,7 +1,9 @@
 package BusinessLayer;
 import java.util.Random;
 public abstract class Opponent extends Member{
+    private int id;
     private int point;
+
     private int attack;
     private int speed;
     private boolean guard=false;
@@ -9,35 +11,52 @@ public abstract class Opponent extends Member{
 
     public final int MAXPOINTSFOROPPONENTS = 150;
 
-public Opponent(Turn turn){
+public Opponent(){
         point = RandomPointsAssignment();
         speed = RandomSpeedAssignment();
         attack = RandomAttackAssignment();
-        this.turn=turn;
 
     }
+
     private int opponentId;
     public int RandomPointsAssignment(){
         Random random = new Random();
         return random.nextInt(50,150);
 
-    };
+    }
     public int RandomSpeedAssignment(){
         Random random = new Random();
         return random.nextInt(91);
-    };
+    }
+
+    public void normalTurn(Turn turn){
+        turn.getAttackModifier().setSpecialAttack(1);
+
+
+    }
+    public void skipNextTurn(Turn turn){
+        turn.getAttackModifier().setSpecialAttack(2);
+
+
+    }
+    public void skipThisTurn(Turn turn) {
+        turn.getAttackModifier().setSpecialAttack(3);
+    }
+    public void hitSlowlyThisTurn( Turn turn){
+        turn.getAttackModifier().setSpecialAttack(4);
+    }
     public int RandomAttackAssignment(){
         Random random = new Random();
         return random.nextInt(5,25);
     }
-    public void specialAttack(Human humanBeingAttack ){
-        this.special(humanBeingAttack);
+    public void specialAttack(Human<Weapon> humanBeingAttacked ,Turn turn){
+        this.special(humanBeingAttacked,turn);
 
     }
-    public abstract void special(Human HumanBeingAttack);
+    public abstract void special(Human<Weapon> HumanBeingAttack,Turn turn);
 
 
-    public void attack(Human target){
+    public void attack(Human<Weapon> target){
         if (target.isGuard() ){
             target.setPoint((int)(target.getPoint()-this.attack*0.25));
         }
@@ -58,6 +77,13 @@ public Opponent(Turn turn){
         this.guard=true;
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
     public int getAttack() {
         return attack;
     }

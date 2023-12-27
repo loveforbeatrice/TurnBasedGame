@@ -2,11 +2,11 @@ package BusinessLayer;
 
 public class Wolf extends Opponent{
 
-    public Wolf(Turn turn) {
-        super(turn);
+    public Wolf() {
+        super();
     }
 
-    public void special(Human HumanBeingAttacked) {
+    public void special(Human<Weapon> HumanBeingAttacked, Turn turn) {
 
 
     }

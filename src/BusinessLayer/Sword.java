@@ -1,16 +1,17 @@
 package BusinessLayer;
 import java.util.Random;
 public class Sword extends Weapon{
-    public int attackType1(Human attacker){
+    private int reduceStamina;
+    public double attackType1(Turn turn){
         //Slash
-        attacker.setStamina(attacker.getStamina()-2);
-        attacker.getTurn().getAttackModifier().setSpecialAttack(1);
+        reduceStamina=2;
+        normalTurn(turn);
         return 1;
     }
-    public int attackType2(Human attacker){
+    public double attackType2(Turn turn){
         //Stab
-        attacker.setStamina(attacker.getStamina()-2);
-        attacker.getTurn().getAttackModifier().setSpecialAttack(1);
+        reduceStamina=2;
+        normalTurn(turn);
         Random random=new Random();
         int chanceOfLosing=random.nextInt(4);
         if(chanceOfLosing==0){
@@ -18,5 +19,9 @@ public class Sword extends Weapon{
             else{
                 return 2;
             }
+    }
+
+    public int getReducedStamina() {
+        return reduceStamina;
     }
 }

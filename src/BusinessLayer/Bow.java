@@ -1,21 +1,23 @@
 package BusinessLayer;
 
 public class Bow extends Weapon{
-
-    public int attackType1(Human attacker){
+    private int reduceStamina;
+    public double attackType1(Turn turn){
         //Single Arrow
-        attacker.setStamina(attacker.getStamina()-1);
-        attacker.getTurn().getAttackModifier().setSpecialAttack(1);
-        //return 0.8; neden böyle bi return var?
-        return 9999;
+        reduceStamina=1;
+       normalTurn(turn);
+
+        return 0.8;
     }
-    public int attackType2(Human attacker){
+    public double attackType2(Turn turn){
         //Double Arrow
-        attacker.setStamina(attacker.getStamina()-3);
-        attacker.getTurn().getAttackModifier().setSpecialAttack(2);
-       return 888;
+        reduceStamina=3;
+      skipNextTurn(turn);
+       return 2.5;
         //return 2.5;
     }
 
-
+    public int getReducedStamina() {
+        return reduceStamina;
+    }
 }

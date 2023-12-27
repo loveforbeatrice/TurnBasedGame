@@ -5,16 +5,25 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
     private int point;
     private int attack;
     private int speed;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
     private String name;
     private int stamina = 10;
     private boolean guard = false;
-    private Turn turn;
 
-    public Human(Turn turn) {
+
+    public Human() {
         point = RandomPointsAssignment();
         speed = RandomSpeedAssignment();
         attack = RandomAttackAssignment();
-        this.turn=turn;
+
 
     }
 
@@ -28,8 +37,24 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
     }
 
     @Override
-    public void specialAction() {
+    public void specialAction(Turn turn) {
 
+    }
+    public void normalTurn(Turn turn){
+        turn.getAttackModifier().setSpecialAttack(1);
+
+
+    }
+    public void skipNextTurn(Turn turn){
+        turn.getAttackModifier().setSpecialAttack(2);
+
+
+    }
+    public void skipThisTurn(Turn turn) {
+        turn.getAttackModifier().setSpecialAttack(3);
+    }
+    public void hitSlowlyThisTurn( Turn turn){
+        turn.getAttackModifier().setSpecialAttack(4);
     }
 
     @Override
@@ -60,11 +85,11 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
     }
 
 
-    public <W extends Weapon> void attackWithWeapon(Opponent opponent,W  weapon, int input ){
+    public <W extends Weapon> void attackWithWeapon(Opponent opponent,W  weapon,Turn turn, int input ){
         if(input==1) {
-            opponent.setPoint(opponent.getPoint() - (attack + weapon.getAdditionalAttack()) * weapon.attackType1(this)); // buraya this yazdım attack yapan humanı işaret etmek için yoksa parametre boş kalıyor.
+            opponent.setPoint((int)(opponent.getPoint() - (attack + weapon.getAdditionalAttack()) * weapon.attackType1(turn))); // buraya this yazdım attack yapan humanı işaret etmek için yoksa parametre boş kalıyor.
         }else if(input==2){
-            opponent.setPoint(opponent.getPoint() - (attack + weapon.getAdditionalAttack()) * weapon.attackType2(this));
+            opponent.setPoint((int)(opponent.getPoint() - (attack + weapon.getAdditionalAttack()) * weapon.attackType2(turn)));
         }
     }
 
@@ -83,9 +108,7 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
 
     }
 
-    public Turn getTurn() {
-        return turn;
-    }
+
 
     public int getAttack() {
         return attack;

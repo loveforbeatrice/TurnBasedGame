@@ -1,8 +1,8 @@
 package BusinessLayer;
 
 public class Villager extends Human{
-    public Villager(Turn turn) {
-        super(turn);
+    public Villager() {
+        super();
     }
 
     //special override etmedim
