@@ -2,9 +2,11 @@ package PresentationLayer;
 import java.util.Scanner;
 import BusinessLayer.*;
 import BusinessLayer.Opponent;
-
+import java.util.LinkedList;
+import java.util.Queue;
 import java.util.ArrayList;
 import java.util.Random;
+
 
 public class TBGame {
     static ArrayList<Opponent> opponentList;
@@ -25,10 +27,138 @@ public class TBGame {
 
     //private olacak
     public class Menu{
+
+
+        int opponentBeingAttack;
+        public void startGame(){
+            TBGame tb = new TBGame();
+            TBGame.Initializer initializer = tb.new Initializer();
+            ArrayList<Opponent> oplist = initializer.createOpponents();
+            System.out.println(oplist);
+            ArrayList< Human > humlist = initializer.createHumans();
+            System.out.println(humlist);
+            //-----------------------------------
+            System.out.println("The battle starts. ");
+            humanTurn();
+            humanSelection();
+            if(humanSelection()==2){
+                weaponSelection(Human human);
+            }else{
+
+            }
+            determineOpponent(ArrayList<Opponent> oplist);
+            printTurnResults();
+
+        }
+        public  Queue createQueue(ArrayList<Opponent> oplist,ArrayList< Human > humlist){
+          Queue<Turn> queue = new LinkedList<>();
+            for (Opponent element : oplist)
+                  { Turn turn= new Turn(String.valueOf(element.getOpponentId()));
+                queue.offer(turn);
+            }
+            for (Human element : humlist) {
+                Turn turn= new Turn(String.valueOf(element.getName()));
+                queue.offer(turn);
+            }
+return queue;
+    }
+    public Member findTurnOpponent(Turn turn,ArrayList<Opponent> oplist,ArrayList< Human > humlist){
+        for (Opponent op:oplist
+             ) {
+            if(turn.getOwnerIdOrName()==String.valueOf(op.getOpponentId())){
+                return op;
+
+            }
+
+        }for (Human hmn:humlist
+        ) {
+            if(turn.getOwnerIdOrName()==String.valueOf(hmn.getName())){
+                return hmn;
+
+            }
+
+        }
+return null;
     }
 
 
-    //private olacak
+        public void humanTurn(){
+            System.out.println("""
+                [1] Punch
+                [2] Attack with weapon
+                [3] Guard
+                [4] Special Action
+                [5] Run
+                Please select your action: 
+                            
+                            """);
+
+        }
+
+            public int humanSelection(){
+                Scanner scanner = new Scanner(System.in);
+                int humanSelect = scanner.nextInt();
+                scanner.close();
+                return humanSelect;
+            }
+
+
+            // if humanSelect == 2 do this
+            //burada parametre olan human şuan sırayı elinde tutan human olmalı
+            public int weaponSelection(Human human){
+                switch(human.getWeapon().getWeaponType()){
+                    case "Bow":
+                        System.out.println("[1] Single arrow attack");
+                        System.out.println("[2] Two arrows attack");
+                        break;
+                    case "Sword":
+                        System.out.println("[1] Slash");
+                        System.out.println("[2] Stab");
+                        break;
+                    case "Spear":
+                        System.out.println("[1] Stab");
+                        System.out.println("[1] Thrown");
+                        break;
+                    default:
+
+                }
+                Scanner scanner = new Scanner(System.in);
+                int weaponSelect = scanner.nextInt();
+                scanner.close();
+                return weaponSelect;
+            }
+
+            public Opponent determineOpponent(ArrayList<Opponent> oplist){
+            //şu nulla dikkat
+                Opponent determinedOp = null;
+                Scanner scanner = new Scanner(System.in);
+                System.out.println("Select an opponent");
+                int opponentIdSelect = scanner.nextInt();
+                for(int i=0; i<oplist.size();i++){
+                    int idcheck = oplist.get(i).getOpponentId();
+                    if(opponentIdSelect==idcheck){
+                        determinedOp=oplist.get(i);
+                    }
+                }
+                opponentBeingAttack=determinedOp.getOpponentId();
+                return determinedOp;
+            }
+
+            public void printTurnResults(){
+               //önce şuanki sırada olan humanı koymak lazım ismen
+                String mustbeaName = "atack yapan human namei";
+                int damage = 12432;
+                //bu damage vurulan damage ile değiştirilecek.
+                System.out.println(mustbeaName+"attacks "+ "Opponent"+opponentBeingAttack+"damage" +damage);
+            }
+
+
+
+
+
+}
+
+
     public class Initializer{
         public ArrayList<Opponent> createOpponents(){
             ArrayList<Opponent> opponentList = new ArrayList<>();
@@ -66,7 +196,7 @@ public class TBGame {
         public Weapon giveWeapon(){
             int randomType;
             Random random = new Random();
-            randomType = random.nextInt(1,5);
+            randomType = random.nextInt(0,3);
             Random addAP = new Random();
             int additionalAttack = addAP.nextInt(10,21);
             Weapon[] listt = new Weapon[1];
@@ -106,10 +236,10 @@ public class TBGame {
             String charName;
             for(int i = 0; i<numberOfHumans;i++){
                 Random random = new Random();
-                randomType = random.nextInt(1,5);
+                randomType = random.nextInt(0,4);
                 Scanner scanner = new Scanner(System.in);
                 System.out.println("Enter name for your character "+ (i+1)+ " " );
-                charName=scanner.nextLine();
+                charName=scanner.nextLine(); //Exceptiona tabii olmalı ama bir kere kontrol mümkün
                 switch(randomType){
                     case 0:
                         Hunter hunter = new Hunter();

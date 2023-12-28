@@ -7,7 +7,10 @@ public class Knight extends Human<Weapon> {
         super();
     }
 
-
+    @Override
+    public String getJob() {
+        return job;
+    }
 
     public void specialAction(Opponent OpponentThatHumanIsAttacking, Turn turn) {
         turn.setAttackModifier(3);

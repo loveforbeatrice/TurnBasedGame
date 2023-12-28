@@ -61,7 +61,8 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
                         ", stamina=" + this.getStamina() +
                         ", attack=" + this.getAttack() +
                         ", speed=" + this.getSpeed() +
-                        this.getWeapon().toString();
+                        this.getWeapon().toString()+
+                        "\n";
 
     }
 

@@ -3,7 +3,7 @@ package BusinessLayer;
 public class Turn {
     private String OwnerIdOrName;
     private double attackModifier;
-    Turn(String IdorName){
+    public Turn(String IdorName){
         this.OwnerIdOrName=OwnerIdOrName;
         this.attackModifier=1;
     }
@@ -18,7 +18,9 @@ public class Turn {
 
     public double getAttackModifier() {
         return attackModifier;
-    }{
+    }
+
+    public String getOwnerIdOrName(){return OwnerIdOrName;}
 
 
     }
@@ -31,6 +33,3 @@ public class Turn {
     //5 hunter bu da bu el az vurup sonraki el daha çok vuracak mı iki turn atacak mı öyleyli bir şeyler
     //birkaç metot eksiği falan var unutmamak lazım
     //wolfun specialı da yok hala orada copy constructor falan filanzi
-    
-
-}

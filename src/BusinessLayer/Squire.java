@@ -7,7 +7,12 @@ public class Squire extends Human<Weapon>{
         super();
     }
 
-    public void specialAction(Opponent OpponentThatHumanIsAttacking,Turn turn) {
+    @Override
+    public String getJob() {
+        return job;
+    }
+
+    public void specialAction(Opponent OpponentThatHumanIsAttacking, Turn turn) {
             turn.setAttackModifier(0.5);
             setStamina(10);
 
