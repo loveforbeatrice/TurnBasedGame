@@ -124,7 +124,7 @@ public class TBGame {
             return null;
         }
 
-        //This method should take the Opponent which has the turn as parameter
+        //This method should take the Opponent which has the current turn as parameter
         public void opponentTurn(Opponent opponent){
             System.out.println("Opponent turn");
             System.out.println("Opponent"+opponent.getOpponentId()+" attacks and deals damage: ");
@@ -205,6 +205,7 @@ public class TBGame {
                     default:
 
                 }
+                
                 Scanner scanner = new Scanner(System.in);
                 int weaponSelect = scanner.nextInt();
 
