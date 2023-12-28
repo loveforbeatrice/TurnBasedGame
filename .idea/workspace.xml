@@ -5,36 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3d2e9be3-6a7d-49b7-b561-de220d132653" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/TurnBasedGame.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/BusinessLayer/AttackModifier.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/BusinessLayer/ICharacter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/BusinessLayer/Wolf.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/TBGame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BusinessLayer/Bow.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/BusinessLayer/Bow.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BusinessLayer/Goblin.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/BusinessLayer/Goblin.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BusinessLayer/Human.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/BusinessLayer/Human.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BusinessLayer/Hunter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/BusinessLayer/Hunter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BusinessLayer/Knight.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/BusinessLayer/Knight.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BusinessLayer/NotAUniqueNameException.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/BusinessLayer/NotAUniqueNameException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BusinessLayer/Opponent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/BusinessLayer/Opponent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BusinessLayer/Orc.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/BusinessLayer/Orc.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BusinessLayer/Slime.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/BusinessLayer/Slime.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BusinessLayer/Spear.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/BusinessLayer/Spear.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BusinessLayer/SpecialAlreadyUsedException.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/BusinessLayer/SpecialAlreadyUsedException.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BusinessLayer/Squire.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/BusinessLayer/Squire.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BusinessLayer/Sword.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/BusinessLayer/Sword.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BusinessLayer/Turn.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/BusinessLayer/Turn.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BusinessLayer/Villager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/BusinessLayer/Villager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/BusinessLayer/Weapon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/BusinessLayer/Weapon.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PresentationLayer/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/PresentationLayer/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/PresentationLayer/TBGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/PresentationLayer/TBGame.java" afterDir="false" />
     </list>
-    <list id="6edf52ad-c17f-4391-acea-57f96f42f730" name="Changes by genyu" comment="">
+    <list id="eec97305-41f4-4f1b-b8e9-36ccafb2d734" name="Changes by CanDeniz" comment="">
+      <change beforePath="$PROJECT_DIR$/src/PresentationLayer/TBGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/PresentationLayer/TBGame.java" afterDir="false" />
+    </list>
+    <list id="6edf52ad-c17f-4391-acea-57f96f42f730" name="Changes by genyu" comment="" />
+    <list id="a7a2e6f0-d259-4109-8d5a-256348c2b569" name="Changes by kilah" comment="">
       <change beforePath="$PROJECT_DIR$/src/PresentationLayer/TBGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/PresentationLayer/TBGame.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -56,54 +35,32 @@
   <component name="LineStatusTrackerManager">
     <file path="$PROJECT_DIR$/src/PresentationLayer/TBGame.java">
       <ranges>
-        <range start1="25" end1="27" start2="25" end2="27" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="30" end1="31" start2="30" end2="31" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="32" end1="35" start2="32" end2="35" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="40" end1="41" start2="40" end2="43" changelist="6edf52ad-c17f-4391-acea-57f96f42f730" />
-        <range start1="44" end1="45" start2="46" end2="47" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="48" end1="49" start2="50" end2="51" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="51" end1="52" start2="53" end2="54" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="54" end1="56" start2="56" end2="58" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="65" end1="65" start2="67" end2="68" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="66" end1="67" start2="69" end2="69" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="70" end1="71" start2="72" end2="74" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="78" end1="78" start2="81" end2="82" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="87" end1="88" start2="91" end2="92" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="89" end1="90" start2="93" end2="94" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="92" end1="99" start2="96" end2="114" changelist="6edf52ad-c17f-4391-acea-57f96f42f730" />
-        <range start1="100" end1="100" start2="115" end2="119" changelist="6edf52ad-c17f-4391-acea-57f96f42f730" />
-        <range start1="101" end1="104" start2="120" end2="120" changelist="6edf52ad-c17f-4391-acea-57f96f42f730" />
-        <range start1="107" end1="107" start2="123" end2="124" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="127" end1="128" start2="144" end2="145" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="129" end1="130" start2="146" end2="147" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="133" end1="134" start2="150" end2="151" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="135" end1="138" start2="152" end2="155" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="151" end1="152" start2="168" end2="169" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="161" end1="162" start2="178" end2="179" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="164" end1="171" start2="181" end2="188" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="175" end1="176" start2="192" end2="193" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="179" end1="181" start2="196" end2="198" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="183" end1="190" start2="200" end2="207" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="191" end1="205" start2="208" end2="222" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="206" end1="210" start2="223" end2="227" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="211" end1="213" start2="228" end2="230" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="214" end1="229" start2="231" end2="246" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="230" end1="243" start2="247" end2="256" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="245" end1="246" start2="258" end2="259" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="247" end1="247" start2="260" end2="261" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="280" end1="280" start2="294" end2="295" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="285" end1="286" start2="300" end2="301" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="290" end1="291" start2="305" end2="306" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="295" end1="296" start2="310" end2="311" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="300" end1="301" start2="315" end2="316" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="305" end1="309" start2="320" end2="321" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="312" end1="313" start2="324" end2="325" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="317" end1="317" start2="329" end2="330" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="341" end1="341" start2="354" end2="355" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="376" end1="377" start2="390" end2="390" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="383" end1="385" start2="396" end2="396" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="386" end1="387" start2="397" end2="397" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
-        <range start1="388" end1="388" start2="398" end2="400" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="14" end1="15" start2="14" end2="15" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="24" end1="25" start2="24" end2="28" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="34" end1="35" start2="37" end2="38" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="37" end1="37" start2="40" end2="41" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="41" end1="42" start2="45" end2="46" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="86" end1="86" start2="90" end2="91" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="97" end1="97" start2="102" end2="131" changelist="a7a2e6f0-d259-4109-8d5a-256348c2b569" />
+        <range start1="101" end1="101" start2="135" end2="136" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="104" end1="105" start2="139" end2="140" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="107" end1="108" start2="142" end2="142" changelist="eec97305-41f4-4f1b-b8e9-36ccafb2d734" />
+        <range start1="109" end1="111" start2="143" end2="144" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="112" end1="113" start2="145" end2="146" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="114" end1="115" start2="147" end2="151" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="118" end1="119" start2="154" end2="156" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="120" end1="121" start2="157" end2="158" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="124" end1="125" start2="161" end2="162" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="126" end1="127" start2="163" end2="164" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="128" end1="128" start2="165" end2="166" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="130" end1="130" start2="168" end2="169" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="133" end1="134" start2="172" end2="173" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="135" end1="135" start2="174" end2="175" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="137" end1="137" start2="177" end2="178" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="140" end1="140" start2="181" end2="182" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="294" end1="295" start2="336" end2="337" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="334" end1="335" start2="376" end2="379" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
+        <range start1="397" end1="397" start2="441" end2="443" changelist="3d2e9be3-6a7d-49b7-b561-de220d132653" />
       </ranges>
     </file>
   </component>
@@ -116,14 +73,15 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;jdk.selected.JAVA_MODULE&quot;: &quot;openjdk-19&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/CanDeniz/Desktop/Deniz/C&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "main",
+    "jdk.selected.JAVA_MODULE": "openjdk-19",
+    "last_opened_file_path": "C:/Users/CanDeniz/Desktop/Deniz/C"
   }
-}</component>
+}]]></component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">

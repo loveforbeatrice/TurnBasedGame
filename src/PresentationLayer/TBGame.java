@@ -12,7 +12,7 @@ import java.util.Random;
 public class TBGame {
     static ArrayList<Opponent> opponentList;
     //queue
-    int numberOfHumans;
+
 
     public static ArrayList<Opponent> getOpponentList() {
         return opponentList;
@@ -22,7 +22,10 @@ public class TBGame {
 
 
     }
-
+    public int usersInput(){
+        Scanner scanner = new Scanner(System.in);
+        return scanner.nextInt();
+    }
     //May e changed to private but I don't think this is a helper class
     public class Menu {
 
@@ -32,14 +35,15 @@ public class TBGame {
             Scanner scanner = new Scanner(System.in);
             System.out.println(" ");
             System.out.println("Enter number of humans: ");
-            numberOfHumans = scanner.nextInt();
+
             Queue<Turn> queue = getQueueFromStartGame();
             //-----------------------------------
+            getHumlist();
             ArrayList<Human> humanList = getHumlist();
             ArrayList<Opponent> opponentList = getOplist();
 
             System.out.println("en üst");
-            System.out.println(queue.peek().getOwnerIdOrName());
+            System.out.println("queue "+queue.peek().getOwnerIdOrName());
             Member member = findTurnMember(queue.peek(), opponentList, humanList);
             System.out.println(member.toString());
             System.out.println("The battle starts. ");
@@ -84,6 +88,7 @@ public class TBGame {
 
             TBGame tb = new TBGame();
             TBGame.Initializer initializer = tb.new Initializer();
+            System.out.println("çalışıyor");
             ArrayList<Human> humlist = initializer.createHumans();
             return humlist;
         }
@@ -95,49 +100,86 @@ public class TBGame {
             anonimList.addAll(oplist);
             anonimList.addAll(humlist);
             System.out.println("crt qq");
+            int count=-1;
+            int index=0;
+            Member maxMember = anonimList.get(0);
+            while (!anonimList.isEmpty()) {
+                System.out.println(anonimList.size());
+                for (Member member : anonimList) {
+                    count++;
+                    if (member.getSpeed() >= maxMember.getSpeed()) {
+                        maxMember = member;
+                        index = count;
+                    }
+
+                }
+
+                count=-1;
+                System.out.println(maxMember.getSpeed());
+
+                queue.add(new Turn(maxMember.getIdOrName()));
+                anonimList.remove(index);
+                if(!anonimList.isEmpty()){
+                 maxMember = anonimList.get(0);}
+            }
+            System.out.println(queue.peek().toString());
+            return queue;
+        }
+
+      /*
+
+
             int maxValue = 0;
             String idOrName = "kjbjk";
             int index=0;
             while (!anonimList.isEmpty()) {
+                System.out.println(anonimList.size());
                 for (int i = 0; i <anonimList.size()
                         ; i++) {
                     index=i;
-                    System.out.println(anonimList.get(i).getSpeed());
+
                     if (maxValue < anonimList.get(i).getSpeed()) {
                         maxValue = anonimList.get(i).getSpeed();
-                        System.out.println( "id name"+idOrName);
                         idOrName = anonimList.get(i).getIdOrName();
-                        System.out.println("id name"+ idOrName);
-                        System.out.println("max"+maxValue);
 
-                        maxValue=0;
+
+
                                             }
-                }
+
+                    System.out.println("-----------------------------");
+                } System.out.println("id name"+ idOrName);
+                System.out.println("max"+maxValue);
                 queue.add(new Turn(idOrName));
                 anonimList.remove(index);
                 index=0;
-
+                maxValue=0;
+                System.out.println("++++++++++++++++++++++++++++++");
             }
-
+            System.out.println("queue peek"+queue.peek().toString());
             return queue;
         }
 
-
+*/
         public Member findTurnMember(Turn turn, ArrayList<Opponent> oplist, ArrayList<Human> humlist) {
-
+            System.out.println("1");
             for (int i = 0; i < oplist.size(); i++) {
+                System.out.println("2");
                 Opponent op = oplist.get(i);
                 if (turn.getOwnerIdOrName().trim().equals(String.valueOf(op.getOpponentId()).trim())) {
+                    System.out.println("3");
                     return op;
                 }
             }
-
+            System.out.println("humlist size"+ humlist.size());
             for (int i = 0; i < humlist.size(); i++) {
+                System.out.println("4");
                 Human hmn = humlist.get(i);
                 if (turn.getOwnerIdOrName().trim().equals(hmn.getName().trim())) {
+                    System.out.println("5");
                     return hmn;
                 }
             }
+            System.out.println("6");
             return null;
         }
 
@@ -292,7 +334,7 @@ public class TBGame {
         }
 
         public Weapon giveWeapon(){
-            
+
             int randomType;
             Random random = new Random();
             randomType = random.nextInt(0,3);
@@ -332,7 +374,9 @@ public class TBGame {
             ArrayList<String> namesArrayList = new ArrayList<>();
             int randomType;
             String charName;
-            for(int i = 0; i<numberOfHumans;i++){
+            int input=usersInput();
+            for(int i = 0;i< input;i++){
+
                 Random random = new Random();
                 randomType = random.nextInt(0,4);
                 Scanner scanner = new Scanner(System.in);
@@ -395,6 +439,8 @@ public class TBGame {
         }
 
     }
+
+
 }
 
 
