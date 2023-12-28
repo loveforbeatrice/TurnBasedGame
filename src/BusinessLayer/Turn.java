@@ -4,7 +4,7 @@ public class Turn {
     private String OwnerIdOrName;
     private double attackModifier;
     public Turn(String IdorName){
-        this.OwnerIdOrName=OwnerIdOrName;
+        this.OwnerIdOrName=IdorName;
         this.attackModifier=1;
     }
 
@@ -24,6 +24,8 @@ public class Turn {
 
 
     }
+
+
 
     //metotlara 1 2 3 4 5 atadık her biri için farklı skip etme tarzı olacak bunları TBGamede belirleyeğiz
     //1 düz oyun

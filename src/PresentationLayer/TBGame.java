@@ -1,4 +1,5 @@
 package PresentationLayer;
+import java.sql.SQLOutput;
 import java.util.Scanner;
 import BusinessLayer.*;
 import BusinessLayer.Opponent;
@@ -37,27 +38,37 @@ public class TBGame {
             System.out.println(oplist);
             ArrayList< Human > humlist = initializer.createHumans();
             System.out.println(humlist);
-            //-----------------------------------
             Queue<Turn> queue=createQueue(oplist,humlist);
+            //-----------------------------------
             Member member=findTurnMember(queue.peek(),oplist,humlist);
-
+            System.out.println(member.toString());
             System.out.println("The battle starts. ");
-            humanTurn();
-            humanSelection();
-            if(humanSelection()==2){
-                weaponSelection((Human)member);
-            }else{
+
+            if(member.getType().equals("opponent")){
+                System.out.println("here");
+                opponentTurn((Opponent) member);
+            }else if(member.getType().equals("human")){
+                System.out.println("there");
+                humanTurn();
+                humanSelection();
+                if(humanSelection()==2){
+                    System.out.println(queue);
+                    System.out.println(queue.peek().getOwnerIdOrName());
+                    weaponSelection((Human)member);
+                }else{
+                    System.out.println("member no match");
+                }
+
+                determineOpponent(oplist);
+                printTurnResults();
 
             }
+            }
 
-            determineOpponent(oplist);
-            printTurnResults();
-
-        }
         public  Queue<Turn> createQueue(ArrayList<Opponent> oplist,ArrayList< Human > humlist){
           Queue<Turn> queue = new LinkedList<>();
             for (Opponent element : oplist)
-                  { Turn turn= new Turn(String.valueOf(element.getOpponentId()).trim());
+                { Turn turn= new Turn(String.valueOf(element.getOpponentId()).trim());
                 queue.add(turn);
             }
             for (Human element : humlist) {
@@ -92,6 +103,13 @@ return queue;
 
 
 
+
+        //parametre olarak sırda bulunan opponenti almalı
+        public void opponentTurn(Opponent opponent){
+            System.out.println("Opponent turn");
+            System.out.println("Opponent"+opponent.getOpponentId()+" attacks and deals damage: ");
+        }
+
         public void humanTurn(){
             System.out.println("""
                 [1] Punch
@@ -114,10 +132,10 @@ return queue;
 
             // if humanSelect == 2 do this
             //burada parametre olan human şuan sırayı elinde tutan human olmalı
-            public int weaponSelection(Member member){
+            public int weaponSelection(Human human){
                 if (human == null) {
                     System.out.println("Human is null, cannot select weapon.");
-                    return -1; // veya başka bir değer döndürebilirsiniz
+                    return -1; // veya başka bir değer döndürebilirsin
                 }
 
                 switch(human.getWeapon().getWeaponType()){
@@ -299,6 +317,6 @@ return queue;
 
 
     }
-
+ //   public void qu
 }
 
