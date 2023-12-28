@@ -7,12 +7,79 @@ public abstract class Opponent extends Member{
     private boolean isSkipped;
     private int attack;
     private boolean guard=false;
+    public final int MAXPOINTSFOROPPONENTS = 150;
 
+    public Opponent(){
+        super.setIdOrName(String.valueOf(this.opponentId));
+        point = RandomPointsAssignment();
+        setSpeed(RandomSpeedAssignment());
+        attack = RandomAttackAssignment();
+    }
+
+    public Opponent(Opponent opponent){
+        this.opponentId=opponent.opponentId;
+        this.isSkipped=opponent.isSkipped;
+        this.point=opponent.point;
+        this.attack=opponent.attack;
+        setSpeed(opponent.getSpeed());;
+        this.guard = opponent.guard;
+    }
+    public int RandomPointsAssignment(){
+        Random random = new Random();
+        return random.nextInt(50,150);
+    }
+    public int RandomSpeedAssignment(){
+        Random random = new Random();
+        return random.nextInt(91);
+    }
+    public int RandomAttackAssignment(){
+        Random random = new Random();
+        return random.nextInt(5,25);
+    }
+    public abstract void special(Human<Weapon> HumanBeingAttack,Turn turn);
+
+    public void specialAttack(Human<Weapon> humanBeingAttacked ,Turn turn){this.special(humanBeingAttacked,turn);}
+    public void attack(Human<Weapon> target, double modifier){
+        if (target.isGuard() ){
+            target.setPoint((int)(target.getPoint()-this.attack*0.25*modifier));
+        }
+        else{
+            target.setPoint((int)(target.getPoint()-this.attack*modifier));
+        }
+    }
+    //ödevde special güçlerin kendi adları var direkt bütün oppponent sınıfları için ayrı isimlerle yazıyorum
+    //public abstract void special(Human HumanBeingAttacked);
+    public void guard(){
+        this.guard=true;
+    }
+    @Override
+    public String toString() {
+        return
+                "Id= " + this.getOpponentId() +
+                        " Type= "+ this.getType()+
+                        ", point= " + this.getPoint() +
+                        ", attack= " + this.getAttack() +
+                        ", speed= " + this.getSpeed()+
+                        "\n";
+    }
+    public boolean isGuard() {
+        return guard;
+    }
+    public int getAttack() {
+        return attack;
+    }
+    public int getPoint(){
+        return point;
+    }
+    public void setPoint(int point){
+        this.point = point;
+    }
+    public void setGuard(boolean guard) {
+        this.guard = guard;
+    }
     public boolean isSkipped() {
         return isSkipped;
     }
-
-
     public int getOpponentId() {
         return opponentId;
     }
@@ -25,111 +92,11 @@ public abstract class Opponent extends Member{
         this.attack = attack;
     }
 
-
-
     public void setSkipped(boolean skipped) {
         isSkipped = skipped;
-    }
-
-
-
-
-
-    public final int MAXPOINTSFOROPPONENTS = 150;
-
-public Opponent(){
-        point = RandomPointsAssignment();
-    setSpeed(RandomSpeedAssignment());
-        attack = RandomAttackAssignment();
-        super.setIdOrName(String.valueOf(this.opponentId));
-
     }
 
     public String getType() {
         return type;
     }
-
-    @Override
-    public String toString() {
-        return
-                "Id= " + this.getOpponentId() +
-                " Type= "+ this.getType()+
-                ", point= " + this.getPoint() +
-                ", attack= " + this.getAttack() +
-                ", speed= " + this.getSpeed()+
-                "\n";
-    }
-
-    public Opponent(Opponent opponent){
-        this.opponentId=opponent.opponentId;
-        this.isSkipped=opponent.isSkipped;
-        this.point=opponent.point;
-        this.attack=opponent.attack;
-        setSpeed(opponent.getSpeed());;
-        this.guard = opponent.guard;
-    }
-
-    public void setGuard(boolean guard) {
-        this.guard = guard;
-    }
-
-
-    public int RandomPointsAssignment(){
-        Random random = new Random();
-        return random.nextInt(50,150);
-
-    }
-    public int RandomSpeedAssignment(){
-        Random random = new Random();
-        return random.nextInt(91);
-    }
-
-    public int RandomAttackAssignment(){
-        Random random = new Random();
-        return random.nextInt(5,25);
-    }
-    public void specialAttack(Human<Weapon> humanBeingAttacked ,Turn turn){
-        this.special(humanBeingAttacked,turn);
-
-    }
-    public abstract void special(Human<Weapon> HumanBeingAttack,Turn turn);
-
-
-    public void attack(Human<Weapon> target, double modifier){
-        if (target.isGuard() ){
-            target.setPoint((int)(target.getPoint()-this.attack*0.25*modifier));
-        }
-        else{
-            target.setPoint((int)(target.getPoint()-this.attack*modifier));
-        }
-
-    }
-
-
-    //ödevde special güçlerin kendi adları var direkt bütün oppponent sınıfları için ayrı isimlerle yazıyorum
-    //public abstract void special(Human HumanBeingAttacked);
-
-    public boolean isGuard() {
-        return guard;
-    }
-    public void guard(){
-        this.guard=true;
-    }
-
-
-
-
-    public int getAttack() {
-        return attack;
-    }
-
-    public int getPoint(){
-        return point;
-    }
-
-    public void setPoint(int point){
-        this.point = point;
-    }
-
-
 }

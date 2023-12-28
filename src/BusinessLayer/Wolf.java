@@ -8,14 +8,6 @@ public class Wolf extends Opponent{
         super();
     }
 
-    public String getGeneralType() {
-        return generalType;
-    }
-
-    public String getType() {
-        return type;
-    }
-
     public Wolf(Wolf wolf){
         super();
         Random random = new Random();
@@ -28,9 +20,14 @@ public class Wolf extends Opponent{
         this.setGuard(wolf.isGuard());
     }
 
-    public void special(Human<Weapon> HumanBeingAttacked, Turn turn) {
+    public void special(Human<Weapon> HumanBeingAttacked, Turn turn) {}
 
+    public String getGeneralType() {
+        return generalType;
+    }
 
+    public String getType() {
+        return type;
     }
 
 }

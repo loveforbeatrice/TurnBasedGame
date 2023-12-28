@@ -2,18 +2,15 @@ package BusinessLayer;
 
 public class Bow extends Weapon{
 
-    private final String weaponType = "Bow";
-    private int reduceStamina;
 
+    private final String weaponType = "Bow"; // We use it for displaying in menu
+    private int reduceStamina;
+    public Bow() {super();}
     @Override
-    public String getWeaponType() {
-        return weaponType;
-    }
 
     public double attackType1(){
         //Single Arrow
         reduceStamina=1;
-
 
         return 0.8;
     }
@@ -24,7 +21,9 @@ public class Bow extends Weapon{
        return 2.5;
         //return 2.5;
     }
-
+    public String getWeaponType() {
+        return weaponType;
+    }
     public int getReducedStamina() {
         return reduceStamina;
     }

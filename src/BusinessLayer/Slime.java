@@ -3,19 +3,9 @@ package BusinessLayer;
 public class Slime extends Opponent{
     private final String type = "Slime";
     private final String generalType = "opponent";
-
-    public String getGeneralType() {
-        return generalType;
-    }
-
-    public String getType() {
-        return type;
-    }
-
     public Slime() {
         super();
     }
-
     public  void special(Human<Weapon> HumanBeingAttacked, Turn turn){
         if(HumanBeingAttacked.isGuard()){
             HumanBeingAttacked.setPoint((int)(HumanBeingAttacked.getPoint()-getAttack()*0.25));
@@ -41,6 +31,12 @@ public class Slime extends Opponent{
         turn.setAttackModifier(1);
     }
 
+    public String getGeneralType() {
+        return generalType;
+    }
+    public String getType() {
+        return type;
+    }
 
 
 }

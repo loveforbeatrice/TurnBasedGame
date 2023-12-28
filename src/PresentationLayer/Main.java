@@ -3,7 +3,6 @@ package PresentationLayer;
 import BusinessLayer.Human;
 import BusinessLayer.Opponent;
 import BusinessLayer.Weapon;
-
 import java.util.ArrayList;
 
 public class Main {

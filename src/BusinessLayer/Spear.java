@@ -5,21 +5,17 @@ import java.util.Random;
 public class Spear extends Weapon {
 
     private final String weaponType = "Spear";
+    private int reduceStamina;
+
 
     public Spear(){super();}
 
- private int reduceStamina;
     public double attackType1(){
 
         reduceStamina=2;
         return 1.1;
         //return 1.1;
-        
-    }
 
-    @Override
-    public String getWeaponType() {
-        return weaponType;
     }
 
     public double attackType2(){
@@ -28,8 +24,11 @@ public class Spear extends Weapon {
 
         return 2;
     }
+    @Override
+    public String getWeaponType() {
+        return weaponType;
+    }
     // turnü atlayıp atlamıcağımızı belirtecek
-
     public int getReducedStamina() {
         return reduceStamina;
     }

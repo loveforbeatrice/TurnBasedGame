@@ -1,13 +1,9 @@
 package BusinessLayer;
 
 public class Goblin extends Opponent{
-    private final String type = "Goblin";
+    private final String type = "Goblin"; // We use it for displaying in menu
+    private final String generalType = "opponent"; // We use it for displaying in menu
 
-    public String getGeneralType() {
-        return generalType;
-    }
-
-    private final String generalType = "opponent";
 
     public Goblin() {
         super();
@@ -22,5 +18,8 @@ public class Goblin extends Opponent{
     attack(HumanBeingAttacked,turn.getAttackModifier());
     //tbgame de kontrol sağlamamız lazım(if else) turn için
 
+    }
+    public String getGeneralType() {
+        return generalType;
     }
 }

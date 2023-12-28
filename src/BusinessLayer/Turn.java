@@ -7,11 +7,7 @@ public class Turn {
         this.OwnerIdOrName=IdorName;
         this.attackModifier=1;
     }
-
-    public void setOwnerIdOrName(String ownerIdOrName) {
-        OwnerIdOrName = ownerIdOrName;
-    }
-
+    public void setOwnerIdOrName(String ownerIdOrName) {OwnerIdOrName = ownerIdOrName;}
     public void setAttackModifier(double attackModifier) {
         this.attackModifier = attackModifier;
     }
@@ -22,8 +18,7 @@ public class Turn {
 
     public String getOwnerIdOrName(){return OwnerIdOrName;}
 
-
-    }
+}
 
 
 
