@@ -38,48 +38,58 @@ public class TBGame {
             ArrayList< Human > humlist = initializer.createHumans();
             System.out.println(humlist);
             //-----------------------------------
+            Queue<Turn> queue=createQueue(oplist,humlist);
+            Member member=findTurnMember(queue.peek(),oplist,humlist);
+
             System.out.println("The battle starts. ");
             humanTurn();
             humanSelection();
             if(humanSelection()==2){
-                weaponSelection(Human human);
+                weaponSelection((Human)member);
             }else{
 
             }
-            determineOpponent(ArrayList<Opponent> oplist);
+
+            determineOpponent(oplist);
             printTurnResults();
 
         }
-        public  Queue createQueue(ArrayList<Opponent> oplist,ArrayList< Human > humlist){
+        public  Queue<Turn> createQueue(ArrayList<Opponent> oplist,ArrayList< Human > humlist){
           Queue<Turn> queue = new LinkedList<>();
             for (Opponent element : oplist)
-                  { Turn turn= new Turn(String.valueOf(element.getOpponentId()));
-                queue.offer(turn);
+                  { Turn turn= new Turn(String.valueOf(element.getOpponentId()).trim());
+                queue.add(turn);
             }
             for (Human element : humlist) {
                 Turn turn= new Turn(String.valueOf(element.getName()));
-                queue.offer(turn);
+                queue.add(turn);
             }
 return queue;
     }
-    public Member findTurnOpponent(Turn turn,ArrayList<Opponent> oplist,ArrayList< Human > humlist){
-        for (Opponent op:oplist
-             ) {
-            if(turn.getOwnerIdOrName()==String.valueOf(op.getOpponentId())){
-                return op;
+        public Member findTurnMember(Turn turn, ArrayList<Opponent> oplist, ArrayList<Human> humlist) {
+            if (turn.getOwnerIdOrName() == null) {
 
+                return null;
             }
 
-        }for (Human hmn:humlist
-        ) {
-            if(turn.getOwnerIdOrName()==String.valueOf(hmn.getName())){
-                return hmn;
-
+            for (int i = 0; i < oplist.size(); i++) {
+                Opponent op = oplist.get(i);
+                if (turn.getOwnerIdOrName().trim().equals(String.valueOf(op.getOpponentId()).trim())) {
+                    return op;
+                }
             }
 
+            for (int i = 0; i < humlist.size(); i++) {
+                Human hmn = humlist.get(i);
+                if (turn.getOwnerIdOrName().trim().equals(hmn.getName().trim())) {
+                    return hmn;
+                }
+            }
+
+            return null;
         }
-return null;
-    }
+
+
 
 
         public void humanTurn(){
@@ -89,8 +99,7 @@ return null;
                 [3] Guard
                 [4] Special Action
                 [5] Run
-                Please select your action: 
-                            
+                Please select your action:
                             """);
 
         }
@@ -98,14 +107,19 @@ return null;
             public int humanSelection(){
                 Scanner scanner = new Scanner(System.in);
                 int humanSelect = scanner.nextInt();
-                scanner.close();
+
                 return humanSelect;
             }
 
 
             // if humanSelect == 2 do this
             //burada parametre olan human şuan sırayı elinde tutan human olmalı
-            public int weaponSelection(Human human){
+            public int weaponSelection(Member member){
+                if (human == null) {
+                    System.out.println("Human is null, cannot select weapon.");
+                    return -1; // veya başka bir değer döndürebilirsiniz
+                }
+
                 switch(human.getWeapon().getWeaponType()){
                     case "Bow":
                         System.out.println("[1] Single arrow attack");
@@ -124,7 +138,7 @@ return null;
                 }
                 Scanner scanner = new Scanner(System.in);
                 int weaponSelect = scanner.nextInt();
-                scanner.close();
+
                 return weaponSelect;
             }
 

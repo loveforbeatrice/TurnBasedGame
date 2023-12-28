@@ -4,6 +4,12 @@ public class Bow extends Weapon{
 
     private final String weaponType = "Bow";
     private int reduceStamina;
+
+    @Override
+    public String getWeaponType() {
+        return weaponType;
+    }
+
     public double attackType1(){
         //Single Arrow
         reduceStamina=1;

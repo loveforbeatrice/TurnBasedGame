@@ -16,6 +16,12 @@ public class Spear extends Weapon {
         //return 1.1;
         
     }
+
+    @Override
+    public String getWeaponType() {
+        return weaponType;
+    }
+
     public double attackType2(){
 
         reduceStamina=2;

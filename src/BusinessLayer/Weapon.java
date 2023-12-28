@@ -21,7 +21,7 @@ private final String weaponType = "weapon";
 
     @Override
     public String toString() {
-        return this.getWeaponType() + " with "+ getAdditionalAttack()+" attack.";
+        return " " + this.getWeaponType() + " with "+ getAdditionalAttack()+" attack.";
     }
 
     public int getAdditionalAttack() {
