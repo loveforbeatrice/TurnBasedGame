@@ -19,32 +19,33 @@ public class TBGame {
     }
 
     public TBGame() {
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("number of humans");
-        numberOfHumans= scanner.nextInt();
+
 
     }
-
 
     //private olacak
     public class Menu{
 
-
         int opponentBeingAttack;
+
         public void startGame(){
-            TBGame tb = new TBGame();
-            TBGame.Initializer initializer = tb.new Initializer();
-            ArrayList<Opponent> oplist = initializer.createOpponents();
-            System.out.println(oplist);
-            ArrayList< Human > humlist = initializer.createHumans();
-            System.out.println(humlist);
-            Queue<Turn> queue=createQueue(oplist,humlist);
+            Scanner scanner = new Scanner(System.in);
+            System.out.println("number of humans");
+            numberOfHumans= scanner.nextInt();
+
+            Queue<Turn> queue = getQueueFromStartGame();
             //-----------------------------------
-            Member member=findTurnMember(queue.peek(),oplist,humlist);
+            ArrayList<Human> humanList = getHumlist();
+            ArrayList<Opponent> opponentList = getOplist();
+
+            Member member=findTurnMember(queue.peek(),opponentList,humanList);
             System.out.println(member.toString());
             System.out.println("The battle starts. ");
+
             if(member.getGeneralType().equals("opponent")){
                 opponentTurn((Opponent) member);
+                opponentAttack((Opponent) member);
+
             }else if(member.getGeneralType().equals("human")){
                 humanTurn();
                 humanSelection();
@@ -56,29 +57,56 @@ public class TBGame {
                     System.out.println("member no match");
                 }
 
-                determineOpponent(oplist);
+                determineOpponent(getOplist());
                 printTurnResults();
 
             }
-            }
+        }
+
+        public Queue<Turn> getQueueFromStartGame() {
+
+            return createQueue(getOplist(), getHumlist());
+        }
+
+        public ArrayList<Opponent> getOplist(){
+
+            TBGame tb = new TBGame();
+            TBGame.Initializer initializer = tb.new Initializer();
+            ArrayList<Opponent> oplist = initializer.createOpponents();
+            return oplist;
+        }
+
+        public ArrayList<Human> getHumlist() {
+
+            TBGame tb = new TBGame();
+            TBGame.Initializer initializer = tb.new Initializer();
+            ArrayList<Human> humlist = initializer.createHumans();
+            return humlist;
+        }
+
 
         public  Queue<Turn> createQueue(ArrayList<Opponent> oplist,ArrayList< Human > humlist){
-          Queue<Turn> queue = new LinkedList<>();
-            for (Opponent element : oplist)
-                { Turn turn= new Turn(String.valueOf(element.getOpponentId()).trim());
-                queue.add(turn);
+            Queue<Turn> queue = new LinkedList<>();
+            ArrayList<Member> anonimList= new ArrayList<>();
+            anonimList.addAll(oplist);
+            anonimList.addAll(humlist);
+            for (int i = 0; i < anonimList.size(); i++) {
+                for (int j = 0; j < anonimList.size() - i - 1; j++) {
+                    if (anonimList.get(j).getSpeed() < anonimList.get(j + 1).getSpeed()) {
+                        Member temp = anonimList.get(j);
+                        anonimList.set(j, anonimList.get(j + 1));
+                        anonimList.set(j + 1, temp);
+                    }
+                }
             }
-            for (Human element : humlist) {
-                Turn turn= new Turn(String.valueOf(element.getName()));
-                queue.add(turn);
+            for (Member member: anonimList) {
+                queue.add(new Turn(member.getIdOrName()));
             }
-return queue;
-    }
-        public Member findTurnMember(Turn turn, ArrayList<Opponent> oplist, ArrayList<Human> humlist) {
-            if (turn.getOwnerIdOrName() == null) {
 
-                return null;
-            }
+            return queue;
+        }
+
+        public Member findTurnMember(Turn turn, ArrayList<Opponent> oplist, ArrayList<Human> humlist) {
 
             for (int i = 0; i < oplist.size(); i++) {
                 Opponent op = oplist.get(i);
@@ -93,42 +121,68 @@ return queue;
                     return hmn;
                 }
             }
-
             return null;
         }
 
-
-
-
-
-        //parametre olarak sırda bulunan opponenti almalı
+        //This method should take the Opponent which has the turn as parameter
         public void opponentTurn(Opponent opponent){
             System.out.println("Opponent turn");
             System.out.println("Opponent"+opponent.getOpponentId()+" attacks and deals damage: ");
         }
 
-        public void humanTurn(){
-            System.out.println("""
-                [1] Punch
-                [2] Attack with weapon
-                [3] Guard
-                [4] Special Action
-                [5] Run
-                Please select your action:
-                            """);
+
+        public void opponentAttack(Opponent member){
+            int opAttackSelection;
+            Random random =  new Random();
+            opAttackSelection = random.nextInt(1,4);
+            switch(opAttackSelection){
+                case 1:
+                    member.attack(humanBeingAttacked(), getQueueFromStartGame().peek().getAttackModifier());
+                    break;
+                case 2:
+                    member.guard();
+                    break;
+                case 3:
+                    member.special(humanBeingAttacked(), getQueueFromStartGame().peek());
+                    break;
+            }
+        }
+
+
+        public Human humanBeingAttacked(){
+            ArrayList<Human> currentList = getHumlist();
+            int bound = currentList.size();
+            Random random = new Random();
+            int randomNumber = random.nextInt(bound);
+            return currentList.get(randomNumber);
 
         }
 
-            public int humanSelection(){
-                Scanner scanner = new Scanner(System.in);
-                int humanSelect = scanner.nextInt();
 
+        public void humanTurn(){
+
+            System.out.println("""
+                 [1] Punch
+                 [2] Attack with weapon
+                 [3] Guard
+                 [4] Special Action
+                 [5] Run
+                 Please select your action:
+                      """);
+
+        }
+
+
+        public int humanSelection(){
+
+            Scanner scanner = new Scanner(System.in);
+            int humanSelect = scanner.nextInt();
                 return humanSelect;
             }
 
 
             // if humanSelect == 2 do this
-            //burada parametre olan human şuan sırayı elinde tutan human olmalı
+            //This method should take the Human which has the current turn as parameter
             public int weaponSelection(Human human){
                 if (human == null) {
                     System.out.println("Human is null, cannot select weapon.");
@@ -261,14 +315,29 @@ return queue;
 
         public ArrayList<Human> createHumans(){
             ArrayList<Human> humanArrayList = new ArrayList<>();
+            ArrayList<String> namesArrayList = new ArrayList<>();
             int randomType;
             String charName;
             for(int i = 0; i<numberOfHumans;i++){
                 Random random = new Random();
                 randomType = random.nextInt(0,4);
                 Scanner scanner = new Scanner(System.in);
-                System.out.println("Enter name for your character "+ (i+1)+ " " );
-                charName=scanner.nextLine(); //Exceptiona tabii olmalı ama bir kere kontrol mümkün
+                while (true){
+                    try{
+                        System.out.println("Enter name for your character: "+ (i+1) + " " );
+                        charName=scanner.nextLine();
+                        if (namesArrayList.contains(charName)){
+                            throw new NotAUniqueNameException();
+                        } else {
+                            namesArrayList.add(charName);
+                            break;
+                        }
+                    }
+                    catch (NotAUniqueNameException e){
+                        System.out.println("This name already exists!");
+                        System.out.println("Please enter a name that is not entered before.");
+                    }
+                }
                 switch(randomType){
                     case 0:
                         Hunter hunter = new Hunter();

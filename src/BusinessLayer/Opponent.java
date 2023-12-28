@@ -11,7 +11,7 @@ public abstract class Opponent extends Member{
     public boolean isSkipped() {
         return isSkipped;
     }
-    private int speed;
+
 
     public int getOpponentId() {
         return opponentId;
@@ -25,13 +25,7 @@ public abstract class Opponent extends Member{
         this.attack = attack;
     }
 
-    public int getSpeed() {
-        return speed;
-    }
 
-    public void setSpeed(int speed) {
-        this.speed = speed;
-    }
 
     public void setSkipped(boolean skipped) {
         isSkipped = skipped;
@@ -45,8 +39,9 @@ public abstract class Opponent extends Member{
 
 public Opponent(){
         point = RandomPointsAssignment();
-        speed = RandomSpeedAssignment();
+    setSpeed(RandomSpeedAssignment());
         attack = RandomAttackAssignment();
+        super.setIdOrName(String.valueOf(this.opponentId));
 
     }
 
@@ -70,7 +65,7 @@ public Opponent(){
         this.isSkipped=opponent.isSkipped;
         this.point=opponent.point;
         this.attack=opponent.attack;
-        this.speed = opponent.speed;
+        setSpeed(opponent.getSpeed());;
         this.guard = opponent.guard;
     }
 

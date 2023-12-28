@@ -16,7 +16,6 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
 
     private int point;
     private int attack;
-    private int speed;
     private String job;
     private boolean isSkip;
 
@@ -36,9 +35,9 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
 
     public Human() {
         point = RandomPointsAssignment();
-        speed = RandomSpeedAssignment();
+      setSpeed(RandomSpeedAssignment());
         attack = RandomAttackAssignment();
-
+super.setIdOrName(this.name);
     }
 
 
@@ -56,9 +55,7 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
         return weapon;
     }
 
-    public int getSpeed() {
-        return speed;
-    }
+
 
     public String getJob() {
         return job;
