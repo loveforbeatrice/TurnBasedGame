@@ -2,9 +2,14 @@ package BusinessLayer;
 import java.util.Random;
 public class Wolf extends Opponent{
     private final String type = "Wolf";
+    private final String generalType = "opponent";
 
     public Wolf() {
         super();
+    }
+
+    public String getGeneralType() {
+        return generalType;
     }
 
     public String getType() {

@@ -1,9 +1,9 @@
 package BusinessLayer;
 public abstract class Member{
-    public String type;
+    public String generalType;
 
-    public String getType() {
-        return type;
+    public String getGeneralType() {
+        return generalType;
     }
 
     public abstract int RandomPointsAssignment();

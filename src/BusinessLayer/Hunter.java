@@ -2,13 +2,16 @@ package BusinessLayer;
 
 public class Hunter extends Human<Weapon> {
     private final String job = "Hunter";
+    private final String generalType = "human";
     public Hunter() {
         super();
     }
 
-
-
-    //stamina durumuna bakamadık tam (Serkan sanırım 0 dedi)
+    @Override
+    public String getGeneralType() {
+        return generalType;
+    }
+//stamina durumuna bakamadık tam (Serkan sanırım 0 dedi)
     //burada da ilk 0.5 vurup sonraki turn dönünce onun hemen ardından bir turn daha alıyor.
 
     @Override

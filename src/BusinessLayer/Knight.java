@@ -3,8 +3,14 @@ public class Knight extends Human<Weapon> {
 
 
     private final String job = "Knight";
+    private final String generalType = "human";
     public Knight() {
         super();
+    }
+
+    @Override
+    public String getGeneralType() {
+        return generalType;
     }
 
     @Override

@@ -2,9 +2,14 @@ package BusinessLayer;
 import java.util.Random;
 public abstract class Human<W extends Weapon>  extends Member implements ICharacter<W> {
     private final String type = "human";
+    private final String generalType = "human";
     private W weapon;
 
-    @Override
+    public String getGeneralType() {
+        return generalType;
+    }
+
+
     public String getType() {
         return type;
     }

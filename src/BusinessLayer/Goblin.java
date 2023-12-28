@@ -3,6 +3,12 @@ package BusinessLayer;
 public class Goblin extends Opponent{
     private final String type = "Goblin";
 
+    public String getGeneralType() {
+        return generalType;
+    }
+
+    private final String generalType = "opponent";
+
     public Goblin() {
         super();
     }

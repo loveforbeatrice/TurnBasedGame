@@ -2,6 +2,11 @@ package BusinessLayer;
 
 public class Slime extends Opponent{
     private final String type = "Slime";
+    private final String generalType = "opponent";
+
+    public String getGeneralType() {
+        return generalType;
+    }
 
     public String getType() {
         return type;

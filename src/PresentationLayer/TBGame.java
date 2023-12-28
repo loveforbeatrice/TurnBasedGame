@@ -43,12 +43,9 @@ public class TBGame {
             Member member=findTurnMember(queue.peek(),oplist,humlist);
             System.out.println(member.toString());
             System.out.println("The battle starts. ");
-
-            if(member.getType().equals("opponent")){
-                System.out.println("here");
+            if(member.getGeneralType().equals("opponent")){
                 opponentTurn((Opponent) member);
-            }else if(member.getType().equals("human")){
-                System.out.println("there");
+            }else if(member.getGeneralType().equals("human")){
                 humanTurn();
                 humanSelection();
                 if(humanSelection()==2){

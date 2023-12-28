@@ -2,9 +2,14 @@ package BusinessLayer;
 
 public class Orc extends Opponent{
     private final String type = "Orc";
+    private final String generalType = "opponent";
 
     public Orc() {
         super();
+    }
+
+    public String getGeneralType() {
+        return generalType;
     }
 
     public String getType() {

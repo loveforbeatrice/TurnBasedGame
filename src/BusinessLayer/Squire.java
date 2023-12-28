@@ -3,6 +3,13 @@ package BusinessLayer;
 public class Squire extends Human<Weapon>{
 
     private final String job = "Squire";
+    private final String generalType = "human";
+
+    @Override
+    public String getGeneralType() {
+        return generalType;
+    }
+
     public Squire() {
         super();
     }
