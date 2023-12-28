@@ -1,18 +1,20 @@
 package BusinessLayer;
 
 public class Bow extends Weapon{
+
+    private final String weaponType = "Bow";
     private int reduceStamina;
-    public double attackType1(Turn turn){
+    public double attackType1(){
         //Single Arrow
         reduceStamina=1;
-       normalTurn(turn);
+
 
         return 0.8;
     }
-    public double attackType2(Turn turn){
+    public double attackType2(){
         //Double Arrow
         reduceStamina=3;
-      skipNextTurn(turn);
+
        return 2.5;
         //return 2.5;
     }

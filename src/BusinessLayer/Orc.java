@@ -1,19 +1,20 @@
 package BusinessLayer;
 
 public class Orc extends Opponent{
+    private final String type = "Orc";
 
     public Orc() {
         super();
     }
 
-    public void special(Human<Weapon> HumanBeingAttacked,Turn turn){
-        if(HumanBeingAttacked.isGuard()){
-            HumanBeingAttacked.setPoint((int)(HumanBeingAttacked.getPoint()-getAttack()*2*0.25));
-            skipNextTurn(turn);
-        }
-        else{
-            HumanBeingAttacked.setPoint(HumanBeingAttacked.getPoint()-getAttack()*2);
-            skipNextTurn(turn);
-        }
+    public String getType() {
+        return type;
+    }
+
+    public void special(Human<Weapon> HumanBeingAttacked, Turn turn){
+        turn.setAttackModifier(2);
+        attack(HumanBeingAttacked,turn.getAttackModifier());
+        turn.setAttackModifier(1);
+        super.setSkipped(true);
     }
 }

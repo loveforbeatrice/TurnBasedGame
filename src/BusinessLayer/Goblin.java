@@ -1,19 +1,20 @@
 package BusinessLayer;
 
 public class Goblin extends Opponent{
+    private final String type = "Goblin";
 
     public Goblin() {
         super();
     }
 
+    public String getType() {
+        return type;
+    }
+
     public void special(Human<Weapon> HumanBeingAttacked, Turn turn) {
-        if(HumanBeingAttacked.isGuard()){
-            HumanBeingAttacked.setPoint((int)(HumanBeingAttacked.getPoint()-(0.7*getAttack())*0.25));
-           // getTurn().getAttackModifier().specialMemberAttack(3);
-        }
-        else{
-            HumanBeingAttacked.setPoint((int)(HumanBeingAttacked.getPoint()-getAttack()*0.7));
-         //   getTurn().getAttackModifier().specialMemberAttack(3);
-        }
+    turn.setAttackModifier(0.7);
+    attack(HumanBeingAttacked,turn.getAttackModifier());
+    //tbgame de kontrol sağlamamız lazım(if else) turn için
+
     }
 }

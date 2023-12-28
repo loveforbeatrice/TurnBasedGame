@@ -5,6 +5,8 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
     private int point;
     private int attack;
     private int speed;
+    private String job;
+    private boolean isSkip;
 
     public String getName() {
         return name;
@@ -17,6 +19,7 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
     private String name;
     private int stamina = 10;
     private boolean guard = false;
+    private int reduceStamina;
 
 
     public Human() {
@@ -24,11 +27,12 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
         speed = RandomSpeedAssignment();
         attack = RandomAttackAssignment();
 
-
     }
+
 
     @Override
     public void punch() {
+        reduceStamina=1;
     }
 
     @Override
@@ -36,25 +40,29 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
 
     }
 
+    public Weapon getWeapon() {
+        return weapon;
+    }
+
+    public int getSpeed() {
+        return speed;
+    }
+
+    public String getJob() {
+        return job;
+    }
+
     @Override
-    public void specialAction(Turn turn) {
+    public String toString() {
+        return
+                        " name= " + this.getName() +
+                        ", job='" + this.getJob() + '\'' +
+                        " point= " + this.getPoint() +
+                        ", stamina=" + this.getStamina() +
+                        ", attack=" + this.getAttack() +
+                        ", speed=" + this.getSpeed() +
+                        this.getWeapon().toString();
 
-    }
-    public void normalTurn(Turn turn){
-        turn.getAttackModifier().setSpecialAttack(1);
-
-
-    }
-    public void skipNextTurn(Turn turn){
-        turn.getAttackModifier().setSpecialAttack(2);
-
-
-    }
-    public void skipThisTurn(Turn turn) {
-        turn.getAttackModifier().setSpecialAttack(3);
-    }
-    public void hitSlowlyThisTurn( Turn turn){
-        turn.getAttackModifier().setSpecialAttack(4);
     }
 
     @Override
@@ -85,12 +93,16 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
     }
 
 
-    public <W extends Weapon> void attackWithWeapon(Opponent opponent,W  weapon,Turn turn, int input ){
+    public <W extends Weapon> void attackWithWeapon(Opponent opponent,W  weapon,double modifier, int input ){
         if(input==1) {
-            opponent.setPoint((int)(opponent.getPoint() - (attack + weapon.getAdditionalAttack()) * weapon.attackType1(turn))); // buraya this yazdım attack yapan humanı işaret etmek için yoksa parametre boş kalıyor.
+            opponent.setPoint((int)(opponent.getPoint() - (attack + weapon.getAdditionalAttack()) * weapon.attackType1())); // buraya this yazdım attack yapan humanı işaret etmek için yoksa parametre boş kalıyor.
         }else if(input==2){
-            opponent.setPoint((int)(opponent.getPoint() - (attack + weapon.getAdditionalAttack()) * weapon.attackType2(turn)));
+            opponent.setPoint((int)(opponent.getPoint() - (attack + weapon.getAdditionalAttack()) * weapon.attackType2()));
         }
+    }
+
+    public void specialAction(Opponent OpponentThatHumanIsAttacking,Turn turn) {
+
     }
 
     public boolean isGuard() {
@@ -98,6 +110,7 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
     }
     public void guard(){
         this.guard=true;
+        reduceStamina=-3;
     }
 
     public int getStamina(){
@@ -114,5 +127,11 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
         return attack;
     }
 
+    public int getReducedStamina() {
+        return reduceStamina;
+    }
 
+    public void setWeapon(W weapon) {
+        this.weapon = weapon;
+    }
 }

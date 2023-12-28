@@ -1,13 +1,45 @@
 package BusinessLayer;
 import java.util.Random;
 public abstract class Opponent extends Member{
-    private int id;
+    private int opponentId;
+    private final String type = "opponent";
     private int point;
-
+    private boolean isSkipped;
     private int attack;
-    private int speed;
     private boolean guard=false;
-    private Turn turn;
+
+    public boolean isSkipped() {
+        return isSkipped;
+    }
+    private int speed;
+
+    public int getOpponentId() {
+        return opponentId;
+    }
+
+    public void setOpponentId(int opponentId) {
+        this.opponentId = opponentId;
+    }
+
+    public void setAttack(int attack) {
+        this.attack = attack;
+    }
+
+    public int getSpeed() {
+        return speed;
+    }
+
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
+
+    public void setSkipped(boolean skipped) {
+        isSkipped = skipped;
+    }
+
+
+
+
 
     public final int MAXPOINTSFOROPPONENTS = 150;
 
@@ -18,7 +50,35 @@ public Opponent(){
 
     }
 
-    private int opponentId;
+    public String getType() {
+        return type;
+    }
+
+    @Override
+    public String toString() {
+        return
+                "Id= " + this.getOpponentId() +
+                " Type= "+ this.getType()+
+                ", point= " + this.getPoint() +
+                ", attack= " + this.getAttack() +
+                ", speed= " + this.getSpeed()+
+                "\n";
+    }
+
+    public Opponent(Opponent opponent){
+        this.opponentId=opponent.opponentId;
+        this.isSkipped=opponent.isSkipped;
+        this.point=opponent.point;
+        this.attack=opponent.attack;
+        this.speed = opponent.speed;
+        this.guard = opponent.guard;
+    }
+
+    public void setGuard(boolean guard) {
+        this.guard = guard;
+    }
+
+
     public int RandomPointsAssignment(){
         Random random = new Random();
         return random.nextInt(50,150);
@@ -29,22 +89,6 @@ public Opponent(){
         return random.nextInt(91);
     }
 
-    public void normalTurn(Turn turn){
-        turn.getAttackModifier().setSpecialAttack(1);
-
-
-    }
-    public void skipNextTurn(Turn turn){
-        turn.getAttackModifier().setSpecialAttack(2);
-
-
-    }
-    public void skipThisTurn(Turn turn) {
-        turn.getAttackModifier().setSpecialAttack(3);
-    }
-    public void hitSlowlyThisTurn( Turn turn){
-        turn.getAttackModifier().setSpecialAttack(4);
-    }
     public int RandomAttackAssignment(){
         Random random = new Random();
         return random.nextInt(5,25);
@@ -56,12 +100,12 @@ public Opponent(){
     public abstract void special(Human<Weapon> HumanBeingAttack,Turn turn);
 
 
-    public void attack(Human<Weapon> target){
+    public void attack(Human<Weapon> target, double modifier){
         if (target.isGuard() ){
-            target.setPoint((int)(target.getPoint()-this.attack*0.25));
+            target.setPoint((int)(target.getPoint()-this.attack*0.25*modifier));
         }
         else{
-            target.setPoint((int)(target.getPoint()-this.attack));
+            target.setPoint((int)(target.getPoint()-this.attack*modifier));
         }
 
     }
@@ -77,13 +121,9 @@ public Opponent(){
         this.guard=true;
     }
 
-    public int getId() {
-        return id;
-    }
 
-    public void setId(int id) {
-        this.id = id;
-    }
+
+
     public int getAttack() {
         return attack;
     }
@@ -96,7 +136,5 @@ public Opponent(){
         this.point = point;
     }
 
-    public Turn getTurn() {
-        return turn;
-    }
+
 }

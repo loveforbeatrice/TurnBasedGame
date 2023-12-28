@@ -2,13 +2,21 @@ package BusinessLayer;
 
 public class Turn {
     private String OwnerIdOrName;
-    private AttackModifier attackModifier;
+    private double attackModifier;
     Turn(String IdorName){
         this.OwnerIdOrName=OwnerIdOrName;
-        this.attackModifier=new AttackModifier();
+        this.attackModifier=1;
     }
 
-    public AttackModifier getAttackModifier() {
+    public void setOwnerIdOrName(String ownerIdOrName) {
+        OwnerIdOrName = ownerIdOrName;
+    }
+
+    public void setAttackModifier(double attackModifier) {
+        this.attackModifier = attackModifier;
+    }
+
+    public double getAttackModifier() {
         return attackModifier;
     }{
 

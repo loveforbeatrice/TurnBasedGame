@@ -8,9 +8,10 @@ import java.util.ArrayList;
 public class Main {
     public static void main(String[] args){
         TBGame tb = new TBGame();
-        ArrayList<Opponent> oplist = tb.createOpponents();
+        TBGame.Initializer initializer = tb.new Initializer();
+        ArrayList<Opponent> oplist = initializer.createOpponents();
         System.out.println(oplist);
-        ArrayList<Human> humlist = tb.createHumans();
+        ArrayList<Human> humlist = initializer.createHumans();
         System.out.println(humlist);
     }
 }
