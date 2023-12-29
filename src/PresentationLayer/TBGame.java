@@ -1,12 +1,9 @@
 package PresentationLayer;
 import java.sql.SQLOutput;
-import java.util.Scanner;
+import java.util.*;
+
 import BusinessLayer.*;
 import BusinessLayer.Opponent;
-import java.util.LinkedList;
-import java.util.Queue;
-import java.util.ArrayList;
-import java.util.Random;
 
 
 public class TBGame {
@@ -55,17 +52,7 @@ public class TBGame {
             } else if (member.getGeneralType().equals("human")) {
                 humanChoiceMenu();
                 int humanSelection = humanSelection();
-
-                if (humanSelection == 2) {
-
-
-                    weaponSelection((Human) member);
-
-                } else {
-                    System.out.println("member no match");
-                }
-
-
+                determineAttack(humanSelection, (Human)member);
                 determineOpponent(opponenArraytList);
 
                 printTurnResults();
@@ -153,6 +140,30 @@ public class TBGame {
         }
 
 
+
+        public void determineAttack(int humanSelection, Human member){
+
+            switch(humanSelection){
+                case 1:
+                    //punch
+                    break;
+                case 2:
+                    weaponAttackTypeSelection((Human) member);//returns 1 or 2
+                    //then attack with weapon
+                    break;
+                case 3:
+                    // guard
+                    break;
+                case 4:
+                    //special action
+                    break;
+                case 5:
+                    //run
+                    break;
+
+            }
+
+        }
         public void opponentAttack(Opponent member) {
             int opAttackSelection;
             Random random = new Random();
@@ -196,17 +207,33 @@ public class TBGame {
 
 
         public int humanSelection() {
-
             Scanner scanner = new Scanner(System.in);
-            System.out.println("Please select your action: ");
-            int humanSelect = scanner.nextInt();
+            int humanSelect;
+
+            while (true) {
+                try {
+                    System.out.println("Please select your action (1-5): ");
+                    humanSelect = scanner.nextInt();
+
+                    if (humanSelect >= 1 && humanSelect <= 5) {
+                        break; // get out of while loop
+                    } else {
+                        System.out.println("Invalid selection! Type and enter only 1-5 to select action");
+                    }
+                } catch (InputMismatchException e) {
+                    System.out.println("Invalid input! Please enter a number.");
+                    scanner.nextLine();
+                }
+            }
+
             return humanSelect;
         }
 
 
+
         // if humanSelect == 2 do this
         //This method should take the Human which has the current turn as parameter
-        public int weaponSelection(Human human) {
+        public int weaponAttackTypeSelection(Human human) {
             if (human == null) {
                 System.out.println("Human is null, cannot select weapon.");
                 return -1; // veya başka bir değer döndürebilirsin
