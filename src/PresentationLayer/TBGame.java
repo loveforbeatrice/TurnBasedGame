@@ -45,27 +45,29 @@ public class TBGame {
 
             Queue<Turn> queue = getQueueFromStartGame(opponenArraytList,humanArrayList);
             Member member = findTurnMember(queue.peek(), opponenArraytList, humanArrayList);
-
-
             System.out.println("The battle starts. ");
-
+            if(member.getGeneralType()=="human"){
+                System.out.println(queue.peek().getOwnerIdOrName()+"'s Turn!");
+            }
             if (member.getGeneralType().equals("opponent")) {
                 opponentAttack((Opponent) member);
                 opponentTurn((Opponent) member);
             } else if (member.getGeneralType().equals("human")) {
-                humanChoiceMenü();
-                humanSelection();
+                humanChoiceMenu();
+                int humanSelection = humanSelection();
 
-                if (humanSelection() == 2) {
+                if (humanSelection == 2) {
 
-                    System.out.println(queue.peek().getOwnerIdOrName());
+
                     weaponSelection((Human) member);
 
                 } else {
                     System.out.println("member no match");
                 }
 
+
                 determineOpponent(opponenArraytList);
+
                 printTurnResults();
 
             }
@@ -179,7 +181,7 @@ public class TBGame {
         }
 
 
-        public void humanChoiceMenü() {
+        public void humanChoiceMenu() {
 
             System.out.println("""
                     [1] Punch
@@ -187,7 +189,7 @@ public class TBGame {
                     [3] Guard
                     [4] Special Action
                     [5] Run
-                    Please select your action:
+                    
                          """);
 
         }
@@ -196,6 +198,7 @@ public class TBGame {
         public int humanSelection() {
 
             Scanner scanner = new Scanner(System.in);
+            System.out.println("Please select your action: ");
             int humanSelect = scanner.nextInt();
             return humanSelect;
         }
@@ -220,7 +223,7 @@ public class TBGame {
                     break;
                 case "Spear":
                     System.out.println("[1] Stab");
-                    System.out.println("[1] Thrown");
+                    System.out.println("[2] Thrown");
                     break;
                 default:
 
@@ -233,7 +236,6 @@ public class TBGame {
         }
 
         public Opponent determineOpponent(ArrayList<Opponent> oplist) {
-            //This null can be quite detrimental if not handled properly.
             Opponent determinedOp = null;
             Scanner scanner = new Scanner(System.in);
             System.out.println("Select an opponent");
@@ -244,9 +246,18 @@ public class TBGame {
                     determinedOp = oplist.get(i);
                 }
             }
-            opponentBeingAttack = determinedOp.getOpponentId();
+            try {
+                if (determinedOp == null) {
+                    throw new NullPointerException("Opponent not found!");
+                }
+                opponentBeingAttack = determinedOp.getOpponentId();
+            } catch (NullPointerException e) {
+                System.out.println("Opponent not found! Please select a valid opponent.");
+                return determineOpponent(oplist); // Tekrar fonksiyonu çağır
+            }
             return determinedOp;
         }
+
 
         //This method is quite undone and should be checked
         public void printTurnResults() {
@@ -368,7 +379,7 @@ public class TBGame {
                 while (true){
                     try{
                         System.out.println("Enter name for your character: "+ (i+1) + " " );
-                        charName=scanner.nextLine();
+                        charName=scanner.next();
                         if (namesArrayList.contains(charName)){
                             throw new NotAUniqueNameException();
                         } else {
@@ -385,7 +396,7 @@ public class TBGame {
                 switch(randomType){
                     case 0:
                         Hunter hunter = new Hunter(charName);
-
+                        hunter.setName(charName);
                         hunter.setWeapon(giveWeapon());
                         humanArrayList.add(hunter);
                         System.out.println("state"+(i+1)+" "+hunter.toString());
