@@ -3,8 +3,8 @@ package BusinessLayer;
 public class Hunter extends Human<Weapon> {
     private final String job = "Hunter";
     private final String generalType = "human";
-    public Hunter() {
-        super();
+    public Hunter(String name) {
+        super(name);
     }
 
     //stamina durumuna bakamadık tam (Serkan sanırım 0 dedi)

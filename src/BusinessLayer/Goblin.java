@@ -5,8 +5,8 @@ public class Goblin extends Opponent{
     private final String generalType = "opponent"; // We use it for displaying in menu
 
 
-    public Goblin() {
-        super();
+    public Goblin(int id) {
+        super(id);
     }
 
     public String getType() {

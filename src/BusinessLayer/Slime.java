@@ -3,8 +3,8 @@ package BusinessLayer;
 public class Slime extends Opponent{
     private final String type = "Slime";
     private final String generalType = "opponent";
-    public Slime() {
-        super();
+    public Slime(int id) {
+        super(id);
     }
     public  void special(Human<Weapon> HumanBeingAttacked, Turn turn){
         if(HumanBeingAttacked.isGuard()){

@@ -12,6 +12,9 @@ import java.util.Random;
 public class TBGame {
     static ArrayList<Opponent> opponentList;
     //queue
+    private ArrayList<Opponent> opponenArraytList ;
+    private ArrayList<Human> humanArrayList ;
+    Menu menu;
 
 
     public static ArrayList<Opponent> getOpponentList() {
@@ -19,9 +22,15 @@ public class TBGame {
     }
 
     public TBGame() {
+        menu=new Menu();
 
+        Initializer init= new Initializer();
+        opponenArraytList=init.createOpponents();
+        menu.displayOpponent(opponenArraytList);
+        humanArrayList=init.createHumans();
 
     }
+
     public int usersInput(){
         Scanner scanner = new Scanner(System.in);
         return scanner.nextInt();
@@ -33,65 +42,47 @@ public class TBGame {
 
         public void startGame() {
             Scanner scanner = new Scanner(System.in);
-            System.out.println(" ");
-            System.out.println("Enter number of humans: ");
 
-            Queue<Turn> queue = getQueueFromStartGame();
-            //-----------------------------------
-            getHumlist();
-            ArrayList<Human> humanList = getHumlist();
-            ArrayList<Opponent> opponentList = getOplist();
+            Queue<Turn> queue = getQueueFromStartGame(opponenArraytList,humanArrayList);
+            Member member = findTurnMember(queue.peek(), opponenArraytList, humanArrayList);
 
-            System.out.println("en üst");
-            System.out.println("queue "+queue.peek().getOwnerIdOrName());
-            Member member = findTurnMember(queue.peek(), opponentList, humanList);
-            System.out.println(member.toString());
+
             System.out.println("The battle starts. ");
 
             if (member.getGeneralType().equals("opponent")) {
-                opponentTurn((Opponent) member);
                 opponentAttack((Opponent) member);
-
+                opponentTurn((Opponent) member);
             } else if (member.getGeneralType().equals("human")) {
-                humanTurn();
+                humanChoiceMenü();
                 humanSelection();
+
                 if (humanSelection() == 2) {
-                    System.out.println(queue);
+
                     System.out.println(queue.peek().getOwnerIdOrName());
                     weaponSelection((Human) member);
+
                 } else {
                     System.out.println("member no match");
                 }
 
-                determineOpponent(getOplist());
+                determineOpponent(opponenArraytList);
                 printTurnResults();
 
             }
         }
+        public void displayOpponent(ArrayList<Opponent> opponentList){
+            for (Opponent element:opponentList
+                 ) {
+                System.out.println(element.toString());
 
+            }
 
-        public Queue<Turn> getQueueFromStartGame() {
-            return createQueue(getOplist(), getHumlist());
         }
 
-
-        public ArrayList<Opponent> getOplist() {
-
-            TBGame tb = new TBGame();
-            TBGame.Initializer initializer = tb.new Initializer();
-            ArrayList<Opponent> oplist = initializer.createOpponents();
-            return oplist;
+        public Queue<Turn> getQueueFromStartGame(ArrayList<Opponent> opponents,ArrayList<Human>humans) {
+            return createQueue(opponents, humans);
         }
 
-
-        public ArrayList<Human> getHumlist() {
-
-            TBGame tb = new TBGame();
-            TBGame.Initializer initializer = tb.new Initializer();
-            System.out.println("çalışıyor");
-            ArrayList<Human> humlist = initializer.createHumans();
-            return humlist;
-        }
 
 
         public Queue<Turn> createQueue(ArrayList<Opponent> oplist, ArrayList<Human> humlist) {
@@ -99,13 +90,14 @@ public class TBGame {
             ArrayList<Member> anonimList = new ArrayList<>();
             anonimList.addAll(oplist);
             anonimList.addAll(humlist);
-            System.out.println("crt qq");
+
             int count=-1;
             int index=0;
             Member maxMember = anonimList.get(0);
             while (!anonimList.isEmpty()) {
-                System.out.println(anonimList.size());
+
                 for (Member member : anonimList) {
+
                     count++;
                     if (member.getSpeed() >= maxMember.getSpeed()) {
                         maxMember = member;
@@ -115,71 +107,40 @@ public class TBGame {
                 }
 
                 count=-1;
-                System.out.println(maxMember.getSpeed());
+
 
                 queue.add(new Turn(maxMember.getIdOrName()));
                 anonimList.remove(index);
                 if(!anonimList.isEmpty()){
                  maxMember = anonimList.get(0);}
             }
-            System.out.println(queue.peek().toString());
+
             return queue;
         }
 
-      /*
-
-
-            int maxValue = 0;
-            String idOrName = "kjbjk";
-            int index=0;
-            while (!anonimList.isEmpty()) {
-                System.out.println(anonimList.size());
-                for (int i = 0; i <anonimList.size()
-                        ; i++) {
-                    index=i;
-
-                    if (maxValue < anonimList.get(i).getSpeed()) {
-                        maxValue = anonimList.get(i).getSpeed();
-                        idOrName = anonimList.get(i).getIdOrName();
-
-
-
-                                            }
-
-                    System.out.println("-----------------------------");
-                } System.out.println("id name"+ idOrName);
-                System.out.println("max"+maxValue);
-                queue.add(new Turn(idOrName));
-                anonimList.remove(index);
-                index=0;
-                maxValue=0;
-                System.out.println("++++++++++++++++++++++++++++++");
-            }
-            System.out.println("queue peek"+queue.peek().toString());
-            return queue;
-        }
-
-*/
         public Member findTurnMember(Turn turn, ArrayList<Opponent> oplist, ArrayList<Human> humlist) {
-            System.out.println("1");
+
             for (int i = 0; i < oplist.size(); i++) {
-                System.out.println("2");
+
                 Opponent op = oplist.get(i);
+
+
                 if (turn.getOwnerIdOrName().trim().equals(String.valueOf(op.getOpponentId()).trim())) {
-                    System.out.println("3");
+                    System.out.println("op bulundu");
                     return op;
                 }
             }
-            System.out.println("humlist size"+ humlist.size());
+
             for (int i = 0; i < humlist.size(); i++) {
-                System.out.println("4");
+
                 Human hmn = humlist.get(i);
+
                 if (turn.getOwnerIdOrName().trim().equals(hmn.getName().trim())) {
-                    System.out.println("5");
+                    System.out.println("human bulundu");
                     return hmn;
                 }
             }
-            System.out.println("6");
+            System.out.println("null return ediliyo");
             return null;
         }
 
@@ -196,20 +157,20 @@ public class TBGame {
             opAttackSelection = random.nextInt(1, 4);
             switch (opAttackSelection) {
                 case 1:
-                    member.attack(humanBeingAttacked(), getQueueFromStartGame().peek().getAttackModifier());
+                    member.attack(humanBeingAttacked(), getQueueFromStartGame(opponenArraytList,humanArrayList).peek().getAttackModifier());
                     break;
                 case 2:
                     member.guard();
                     break;
                 case 3:
-                    member.special(humanBeingAttacked(), getQueueFromStartGame().peek());
+                    member.special(humanBeingAttacked(), getQueueFromStartGame(opponenArraytList,humanArrayList).peek());
                     break;
             }
         }
 
 
         public Human humanBeingAttacked() {
-            ArrayList<Human> currentList = getHumlist();
+            ArrayList<Human> currentList = humanArrayList;
             int bound = currentList.size();
             Random random = new Random();
             int randomNumber = random.nextInt(bound);
@@ -218,7 +179,7 @@ public class TBGame {
         }
 
 
-        public void humanTurn() {
+        public void humanChoiceMenü() {
 
             System.out.println("""
                     [1] Punch
@@ -295,7 +256,31 @@ public class TBGame {
             //bu damage vurulan damage ile değiştirilecek.
             System.out.println(mustbeaName + "attacks " + "Opponent" + opponentBeingAttack + "damage" + damage);
         }
+    }public void humanturn(){
+
+
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
             public class Initializer{
@@ -309,23 +294,23 @@ public class TBGame {
                 int typeOfOpponent = random.nextInt(4);
                 switch(typeOfOpponent){
                     case 0:
-                        Goblin goblin = new Goblin();
-                        goblin.setOpponentId(i+1);
+                        Goblin goblin = new Goblin(i+1);
+
                         opponentList.add(goblin);
                         break;
                     case 1:
-                        Slime slime = new Slime();
-                        slime.setOpponentId(i+1);
+                        Slime slime = new Slime(i+1);
+
                         opponentList.add(slime);
                         break;
                     case 2:
-                        Orc orc = new Orc();
-                        orc.setOpponentId(i+1);
+                        Orc orc = new Orc(i+1);
+
                         opponentList.add(orc);
                         break;
                     case 3:
-                        Wolf wolf = new Wolf();
-                        wolf.setOpponentId(i+1);
+                        Wolf wolf = new Wolf(i+1);
+
                         opponentList.add(wolf);
                         break;
                 }
@@ -369,7 +354,7 @@ public class TBGame {
 
 
         public ArrayList<Human> createHumans(){
-
+            System.out.println("Enter number of humans");
             ArrayList<Human> humanArrayList = new ArrayList<>();
             ArrayList<String> namesArrayList = new ArrayList<>();
             int randomType;
@@ -399,33 +384,33 @@ public class TBGame {
 
                 switch(randomType){
                     case 0:
-                        Hunter hunter = new Hunter();
-                        hunter.setName(charName);
+                        Hunter hunter = new Hunter(charName);
+
                         hunter.setWeapon(giveWeapon());
                         humanArrayList.add(hunter);
-                        System.out.println("hunter created");
+                        System.out.println("state"+(i+1)+" "+hunter.toString());
 
                         break;
                     case 1:
-                        Knight knight = new Knight();
+                        Knight knight = new Knight(charName);
                         knight.setName(charName);
                         knight.setWeapon(giveWeapon());
                         humanArrayList.add(knight);
-                        System.out.println("knight created");
+                        System.out.println("state"+(i+1)+" "+knight.toString());
                         break;
                     case 2:
-                        Squire squire = new Squire();
+                        Squire squire = new Squire(charName);
                         squire.setName(charName);
                         squire.setWeapon(giveWeapon());
                         humanArrayList.add(squire);
-                        System.out.println("squire created");
+                        System.out.println("state"+(i+1)+" "+squire.toString());
                         break;
                     case 3:
-                        Villager villager = new Villager();
+                        Villager villager = new Villager(charName);
                         villager.setName(charName);
                         villager.setWeapon(giveWeapon());
                         humanArrayList.add(villager);
-                        System.out.println("villager created");
+                        System.out.println("state"+(i+1)+" "+villager.toString());
                         break;
                     default:
                         //exception için kullanılır
@@ -433,7 +418,7 @@ public class TBGame {
 
 
                 }
-
+                System.out.println();
             }
             return humanArrayList;
         }

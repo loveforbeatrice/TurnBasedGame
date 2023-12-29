@@ -9,8 +9,10 @@ public abstract class Opponent extends Member{
     private boolean guard=false;
     public final int MAXPOINTSFOROPPONENTS = 150;
 
-    public Opponent(){
+    public Opponent(int id){
+        this.opponentId=id;
         super.setIdOrName(String.valueOf(this.opponentId));
+
         point = RandomPointsAssignment();
         setSpeed(RandomSpeedAssignment());
         attack = RandomAttackAssignment();

@@ -16,8 +16,8 @@ public abstract class Human<W extends Weapon>  extends Member implements ICharac
     private boolean guard = false;
     private int reduceStamina;
 
-    public Human() {
-        super.setIdOrName("alpella");
+    public Human(String name) {
+        super.setIdOrName(name);
         point = RandomPointsAssignment();
         setSpeed(RandomSpeedAssignment());
         attack = RandomAttackAssignment();
